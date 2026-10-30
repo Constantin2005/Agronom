@@ -16,7 +16,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'vk_id'
+        'user_id'
     ];
 
     /**

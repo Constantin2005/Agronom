@@ -21,7 +21,7 @@ return new class extends Migration
             $table->unsignedBigInteger('peer_id')->unique(); 
             
             // Состояние диалога
-            $table->string('state')->default('start');
+            $table->string('state')->default('hello');
             
             $table->timestamps(); // created_at и updated_at
         });

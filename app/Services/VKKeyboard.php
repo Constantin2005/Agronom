@@ -1,40 +1,32 @@
 <?php
 namespace App\Services;
 
-/*
-// Если бы методы НЕ возвращали self, пришлось бы писать так:
-$keyboard = new VkKeyboard();
-$keyboard->text('Глина');
-$keyboard->text('Песок');
-$keyboard->text('Чернозем');
-$json = $keyboard->toJson();
+use Override;
 
-// Но благодаря возврату self, мы пишем так (как в Laravel):
-$json = VkKeyboard::create()
-    ->text('Глина')
-    ->text('Песок')
-    ->text('Чернозем')
-    ->toJson();
-*/
-class VKKeyboard
+class VKKeyboard extends Keyboard
 {
-    protected array $buttons = [];
-    protected bool $oneTime = true;
-
-    public static function create(): self
-    {
-        return new self();
-    }
-
+    /*
+    === Класс создаёт реализацию кнопок для мессенджера ВК
+    === Использует класс родитель, для изменённой реализации 
+    === паттерна "Фабричный метод"
+    */
     // Метод для добавления кнопки
     public function text(string $label, string $color = 
-    'secondary'): self
+    'secondary',?array $payload = null): self
     {
+        $action = [
+            'type'  => 'text',
+            'label' => $label,
+        ];
+
+        if ($payload !== null) {
+            // VK требует именно JSON-строку
+            $action['payload'] = json_encode($payload, JSON_UNESCAPED_UNICODE);
+        }
+
         $this->buttons[] = [[
-            'action'=>[
-                'type'=>'text',
-                'label'=> $label,
-            ],'color'=>$color
+            'action' => $action,
+            'color'  => $color,
         ]];
         return $this;
     }
@@ -44,5 +36,16 @@ class VKKeyboard
             'one_time'=> $this->oneTime,
             'buttons' => $this->buttons,
         ], JSON_UNESCAPED_UNICODE);
+    }
+    public function location(string $label = 'Отправить геолокацию'): self
+    {
+        $this->buttons[] = [[
+            'action' => [
+                'type' => 'location', // Специальный тип кнопки ВК
+                'label' => $label,
+            ]
+            // У кнопки геолокации нет цвета
+        ]];
+        return $this;
     }
 }

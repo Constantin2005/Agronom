@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             //unique() - заперщает бд хранить две одинаковые записи в колонке
-            $table->unsignedBigInteger('vk_id')->unique()->nullable();
+            $table->unsignedBigInteger('user_id')->unique()->nullable();
             $table->string('name')->nullable();
             $table->string('email')->unique()->nullable();  
             $table->timestamp('email_verified_at')->nullable();
