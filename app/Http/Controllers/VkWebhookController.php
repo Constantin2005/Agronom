@@ -29,7 +29,7 @@ class VkWebhookController extends Controller
             $message = $data['object']['message'];
             $text = $message['text'] ?? '';
             $peerID = $message['peer_id'];
-            $vkId = $message['from_id'];
+            $vkId = abs($message['from_id']);
             //
            $payload = null;
             if (!empty($message['payload'])) {

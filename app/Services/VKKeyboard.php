@@ -1,8 +1,6 @@
 <?php
 namespace App\Services;
 
-use Override;
-
 class VKKeyboard extends Keyboard
 {
     /*

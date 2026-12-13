@@ -1,18 +1,68 @@
 <?php
 namespace App\Supports;
-class AnswerMessage{
+
+class AnswerMessage {
+    
     /*
     === В данном классе прописыаются выводы бота в чаты
     === Данный класс является классом-хранилищем, своё нгаличе оправдывает 
     === разделением ответственности и чистотой кода
     === Для обращения к полям использовать ::
     */
-    public const HELLO = 'Привет, я бот, нажмите старт ';
-    public const START = 'Введите адресс огорода, или передайте свою геолокацию ';
-    public const ENTERADDRESS = 'Введите адресс';
-    public const SETADDRESS = 'Адресс получен';
-    public const MAINMENU = 'А это меню';
-    public const PLANTINGMENU = 'Меню посадок';
-    public const ADDPLANTING = 'Добавим растение';
-   // public const 
+    // Старт
+    public const HELLO = 'Привет, я бот-агроном. Нажмите старт';
+    public const START = 'Давайте добавим ваш первый огород. Введите адрес или отправьте геолокацию:';
+    public const ENTERADDRESS = 'Введите адрес текстом (например: г. Москва, ул. Ленина 1):';
+    public const ENTER_GARDEN_NAME = 'Придумайте название для этого огорода (например, "Дача" или "Огород у дома"):';
+    // Передача координат
+    public const ENTER_COORDINATES = "📍 Введите координаты в формате: Широта, Долгота.\n\n
+    Например: 55.7558, 37.6173\n\n
+    (Как их узнать: откройте Яндекс.Карты, найдите свой участок, нажмите на него и удерживайте, или нажмите правой кнопкой мыши (если не сенсорный ввод) и 
+    скопируйте появившиеся координаты).";
+    public const INVALID_COORDINATES = "❌ Не удалось распознать координаты. Пожалуйста, введите два числа (широту и долготу) через запятую или пробел. Например: 55.7558, 37.6173";
+
+    // Почва
+    public const CHOOSE_SOIL = 'Выберите тип почвы на вашем участке:';
+    public const SOIL_SAVED = 'Тип почвы сохранен!';
+    
+    // Главное меню
+    public const MAINMENU = 'Вы в главном меню. Выберите действие:';
+    
+    // Огороды
+    public const MY_GARDENS = 'Ваши огороды:';
+    public const NO_GARDENS = 'У вас пока нет добавленных огородов.';
+    public const GARDEN_SAVED = 'Огород успешно добавлен!';
+    public const ADD_GARDEN = 'Добавление нового огорода.';
+    // Выбор огорода
+    public const SELECT_GARDEN_ASK = 'Выберите номер огорода, с которым хотите работать, и отправьте его цифрой:';
+    public const SELECT_GARDEN_SUCCESS = '✅ Огород выбран!';
+    public const SELECT_GARDEN_ERROR = 'Огород с таким номером не найден. Отправьте правильный номер из списка.';
+    public const NO_GARDENS_FOR_PLANTING = 'У вас нет огородов. Сначала добавьте огород в меню «Мои огороды».';
+    // Удаление огорода
+    public const DELETE_GARDEN_ASK = 'Выберите номер огорода, который хотите удалить, и отправьте его цифрой:';
+    public const DELETE_GARDEN_SUCCESS = '🗑 Огород успешно удалён!';
+    public const DELETE_GARDEN_ERROR = 'Огород с таким номером не найден. Пожалуйста, отправьте правильный номер из списка.';
+    
+    // Меню посадок
+    public const PLANTINGMENU = 'Вы в меню посадок.';
+    public const ADDPLANTING = 'Добавим растение. Выберите, что хотите указать (заполните все 3 пункта):';
+    public const ALL_PLANTINGS = 'Ваши посадки. Вот список:';
+    
+    // Добавление посадки
+    public const ENTER_CROP_NAME = 'Введите название культуры (например, Огурцы):';
+    public const CROP_NAME_SAVED = 'Название сохранено!';
+    public const CHOOSE_GROUND = 'Выберите, где растет культура:';
+    public const GROUND_SAVED = 'Тип грунта сохранен!';
+    public const PLANTING_SAVED = 'Посадка успешно добавлена в ваш огород!';
+    public const PLANTING_ERROR = 'Вы заполнили не все данные. Пожалуйста, укажите название, дату и тип грунта.';
+    public const NO_GARDEN_SELECTED = '⚠️ У вас не выбран активный огород. Пожалуйста, выберите его в меню «Мои огороды».';
+    public const NEED_GARDEN_FIRST = '⚠️ Сначала добавьте и выберите огород в меню «Мои огороды», чтобы работать с посадками.';
+    // Дата
+    public const DATAPLANTING = 'Выберите дату посадки:';
+    public const ENTER_DATE_TEXT = 'Введите дату в формате ДД.ММ.ГГГГ (например, 15.05.2024):';
+    public const DATE_SAVED = 'Дата посадки сохранена!';
+    public const INVALID_DATE = 'Не удалось распознать дату. Введите в формате ДД.ММ.ГГГГ:';
+    
+    // Общее
+    public const CANCEL = 'Действие отменено.';
 }
